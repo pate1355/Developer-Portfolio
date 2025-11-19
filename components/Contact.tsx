@@ -58,10 +58,10 @@ const Contact: React.FC = () => {
       }
 
       // Submit to serverless function (API key stays on server)
-      const response = await fetch('/.netlify/functions/contact', {
-        method: 'POST',
+      const response = await fetch("/.netlify/functions/contact", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify(data),
       });
@@ -69,7 +69,7 @@ const Contact: React.FC = () => {
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.error || 'Failed to submit form');
+        throw new Error(result.error || "Failed to submit form");
       }
 
       // Form submitted successfully
@@ -78,7 +78,10 @@ const Contact: React.FC = () => {
       setTimeout(() => setSubmitStatus("idle"), 5000);
     } catch (error: any) {
       console.error("Error submitting form:", error);
-      alert(error.message || "Failed to submit form. Please try again or email me directly.");
+      alert(
+        error.message ||
+          "Failed to submit form. Please try again or email me directly."
+      );
       setSubmitStatus("error");
       setTimeout(() => setSubmitStatus("idle"), 5000);
     } finally {
